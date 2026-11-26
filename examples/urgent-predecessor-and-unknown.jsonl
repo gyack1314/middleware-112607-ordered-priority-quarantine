@@ -1,0 +1,16 @@
+{"at":0,"kind":"worker","record":{"worker":"xml","skills":["xml"],"slots":1}}
+{"at":0,"kind":"worker","record":{"worker":"json","skills":["json"],"slots":1}}
+{"at":1,"kind":"put","record":{"id":"p","dataset":"A","seq":1,"priority":1,"skill":"xml","body":"add"}}
+{"at":2,"kind":"put","record":{"id":"q","dataset":"A","seq":2,"priority":9,"skill":"json","body":"fix"}}
+{"at":2,"kind":"put","record":{"id":"r","dataset":"B","seq":1,"priority":4,"skill":"xml","body":"add"}}
+{"at":2,"kind":"put","record":{"id":"s","dataset":"C","seq":1,"priority":2,"skill":"json","body":"add"}}
+{"at":3,"kind":"poll","record":{"worker":"xml","claim":"a1","lease":3}}
+{"at":4,"kind":"poll","record":{"worker":"json","claim":"c1","lease":3}}
+{"at":6,"kind":"clock","record":{}}
+{"at":7,"kind":"result","record":{"claim":"a1","outcome":"unknown"}}
+{"at":8,"kind":"restart","record":{}}
+{"at":9,"kind":"repair","record":{"dataset":"A","seq":1,"operation":"early","action":"gap","reason":"确认未回"}}
+{"at":10,"kind":"result","record":{"claim":"a1","outcome":"ack"}}
+{"at":11,"kind":"result","record":{"claim":"c1","outcome":"ack"}}
+{"at":12,"kind":"poll","record":{"worker":"json","claim":"a2","lease":3}}
+{"at":13,"kind":"inspect","record":{"dataset":"A"}}

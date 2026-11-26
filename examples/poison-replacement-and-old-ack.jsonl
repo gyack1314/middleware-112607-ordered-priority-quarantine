@@ -1,0 +1,15 @@
+{"at":0,"kind":"worker","record":{"worker":"xml","skills":["xml"],"slots":1}}
+{"at":1,"kind":"put","record":{"id":"p","dataset":"A","seq":1,"priority":3,"skill":"xml","body":"broken","retries":1,"backoff":2}}
+{"at":1,"kind":"put","record":{"id":"q","dataset":"A","seq":2,"priority":7,"skill":"xml","body":"next"}}
+{"at":2,"kind":"poll","record":{"worker":"xml","claim":"old1","lease":5}}
+{"at":3,"kind":"result","record":{"claim":"old1","outcome":"failed"}}
+{"at":4,"kind":"poll","record":{"worker":"xml","claim":"early","lease":5}}
+{"at":5,"kind":"poll","record":{"worker":"xml","claim":"old2","lease":5}}
+{"at":6,"kind":"result","record":{"claim":"old2","outcome":"failed"}}
+{"at":7,"kind":"inspect","record":{"dataset":"A"}}
+{"at":8,"kind":"repair","record":{"dataset":"A","seq":1,"operation":"v2","action":"replace","reason":"重做来源记录","body":"fixed"}}
+{"at":9,"kind":"poll","record":{"worker":"xml","claim":"new","lease":5}}
+{"at":10,"kind":"result","record":{"claim":"old2","outcome":"ack"}}
+{"at":11,"kind":"inspect","record":{"dataset":"A"}}
+{"at":12,"kind":"result","record":{"claim":"new","outcome":"ack"}}
+{"at":13,"kind":"poll","record":{"worker":"xml","claim":"next","lease":5}}

@@ -1,0 +1,10 @@
+[
+  "clock",
+  "inspect",
+  "poll",
+  "put",
+  "repair",
+  "restart",
+  "result",
+  "worker"
+]
